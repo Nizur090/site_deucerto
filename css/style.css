@@ -1,0 +1,535 @@
+/* Reset básico - Remove margens, paddings e define box-sizing padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS - Cores e fonte usadas no site */
+:root {
+    --cor-preta: #000000;                  /* Cor preta principal */
+    --cor-branca: #FFFFFF;                 /* Cor branca de fundo/texto */
+    --cor-cinza: #333333;                  /* Cinza escuro */
+    --cor-cinza-claro: #f5f5f5;            /* Cinza claro para fundo */
+    --cor-sombra: rgba(0, 0, 0, 0.3);      /* Sombra semi-transparente */
+    --fonte-principal: 'Arial', sans-serif; /* Fonte padrão do site */
+}
+
+/* Estilo geral do corpo da página */
+body {
+    font-family: var(--fonte-principal);  /* Usa a fonte principal */
+    line-height: 1.6;                      /* Altura da linha para legibilidade */
+    color: var(--cor-cinza);              /* Cor do texto padrão */
+    background-color: var(--cor-branca);  /* Fundo branco */
+}
+
+/* Contêiner centralizado e com padding lateral */
+.container {
+    max-width: 1200px;                    /* Largura máxima do conteúdo */
+    margin: 0 auto;                       /* Centraliza o conteúdo */
+    padding: 0 20px;                      /* Espaçamento lateral */
+}
+
+/* Cabeçalho fixo no topo da página */
+header {
+    background-color: var(--cor-preta);  /* Fundo preto */
+    color: var(--cor-branca);            /* Texto branco */
+    padding: 1rem 0;                     /* Espaçamento interno */
+    position: sticky;                    /* Fixa no topo ao rolar */
+    top: 0;                              /* Gruda no topo */
+    z-index: 100;                        /* Fica acima de outros elementos */
+    box-shadow: 0 2px 10px var(--cor-sombra); /* Sombra abaixo do header */
+}
+
+/* Layout flexível para alinhar logo e menu */
+header .container {
+    display: flex;                       /* Layout flexível */
+    justify-content: space-between;     /* Espaço entre logo e nav */
+    align-items: center;                /* Alinha verticalmente */
+}
+
+/* Estiliza o bloco da logo */
+.logo {
+    display: flex;                       /* Itens lado a lado */
+    align-items: center;                /* Alinha verticalmente */
+    gap: 15px;                          /* Espaçamento entre imagem e texto */
+}
+
+/* Imagem da logo */
+.logo img {
+    width: 50px;                         /* Largura fixa */
+    height: 50px;                        /* Altura fixa */
+    border-radius: 50%;                 /* Torna a imagem circular */
+    box-shadow: 0 2px 8px var(--cor-sombra); /* Sombra suave */
+}
+
+/* Texto da logo */
+.logo h1 {
+    font-size: 1.8rem;                   /* Tamanho do texto */
+    font-weight: bold;                  /* Negrito */
+}
+
+/* Menu de navegação principal */
+nav ul {
+    display: flex;                       /* Itens lado a lado */
+    list-style: none;                   /* Remove bolinhas */
+    gap: 30px;                          /* Espaço entre links */
+}
+
+/* Link de navegação */
+nav a {
+    color: var(--cor-branca);           /* Texto branco */
+    text-decoration: none;              /* Remove sublinhado */
+    font-weight: 500;                   /* Peso da fonte */
+    padding: 10px 15px;                 /* Espaçamento interno */
+    border-radius: 5px;                 /* Cantos arredondados */
+    transition: all 0.3s ease;          /* Transição suave ao passar o mouse */
+}
+
+/* Efeito hover nos links do menu */
+nav a:hover {
+    background-color: var(--cor-cinza); /* Fundo cinza escuro */
+    transform: translateY(-2px);        /* Sobe levemente */
+    box-shadow: 0 4px 8px var(--cor-sombra); /* Sombra ao passar o mouse */
+}
+
+/* Seção principal (hero) do topo da página */
+.hero {
+    background: linear-gradient(135deg, var(--cor-preta), var(--cor-cinza)); /* Degradê */
+    color: var(--cor-branca);           /* Texto branco */
+    padding: 80px 0;                    /* Espaço vertical */
+    display: flex;                      /* Alinha conteúdo em linha */
+    align-items: center;               /* Centraliza verticalmente */
+    min-height: 500px;                 /* Altura mínima */
+}
+
+/* Conteúdo de texto da seção hero */
+.hero-content {
+    flex: 1;                            /* Ocupa metade */
+    padding: 0 20px;                    /* Espaço interno */
+}
+
+/* Título da hero */
+.hero-content h2 {
+    font-size: 3rem;                    /* Tamanho grande */
+    margin-bottom: 20px;               /* Espaço abaixo */
+    text-shadow: 2px 2px 4px var(--cor-sombra); /* Sombra no texto */
+}
+
+/* Parágrafo da hero */
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;                       /* Leve transparência */
+}
+
+/* Imagem da hero */
+.hero-image {
+    flex: 1;                            /* Ocupa metade */
+    text-align: center;                /* Centraliza imagem */
+}
+
+/* Estiliza a imagem */
+.hero-image img {
+    max-width: 100%;                   /* Responsiva */
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--cor-sombra);
+    transition: transform 0.3s ease;
+}
+
+/* Zoom suave ao passar o mouse */
+.hero-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Estilo de botão padrão */
+.btn {
+    display: inline-block;
+    background-color: var(--cor-branca);
+    color: var(--cor-preta);
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--cor-sombra);
+}
+
+/* Efeito hover no botão */
+.btn:hover {
+    background-color: var(--cor-cinza-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--cor-sombra);
+}
+
+/* Espaçamento vertical das seções */
+section {
+    padding: 60px 0;
+}
+
+/* Fundo alternado para seções pares */
+section:nth-child(even) {
+    background-color: var(--cor-cinza-claro);
+}
+
+/* Título das seções */
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--cor-preta);
+    text-shadow: 1px 1px 2px var(--cor-sombra);
+}
+
+/* Layout de dois lados na seção de história */
+.historia-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Texto da seção história */
+.historia-text p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+/* Vídeo incorporado */
+.historia-video iframe {
+    width: 100%;
+    height: 315px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+/* Grid das conquistas */
+.conquistas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Cartões de conquistas */
+.conquista-card {
+    background-color: var(--cor-branca);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+    transition: all 0.3s ease;
+}
+
+/* Efeito hover nos cartões */
+.conquista-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px var(--cor-sombra);
+}
+
+/* Título do cartão */
+.conquista-card h3 {
+    color: var(--cor-preta);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Grid de links */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Cartão de link */
+.link-card {
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    padding: 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+/* Hover no link */
+.link-card:hover {
+    background-color: var(--cor-cinza);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--cor-sombra);
+}
+
+/* Título do link */
+.link-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Destaque para ídolo principal */
+.idolo-destaque {
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px var(--cor-sombra);
+}
+
+/* Título do ídolo */
+.idolo-destaque h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Texto do ídolo */
+.idolo-info p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Grid de outros ídolos */
+.idolos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Cartão do ídolo */
+.idolo-card {
+    background-color: var(--cor-branca);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+    transition: all 0.3s ease;
+}
+
+.idolo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px var(--cor-sombra);
+}
+
+/* Título do ídolo */
+.idolo-card h3 {
+    color: var(--cor-preta);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Texto */
+.idolo-card p {
+    margin-bottom: 10px;
+}
+
+/* Imagem do estádio */
+.estadio-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+/* Grid de características do estádio */
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Cartão de característica */
+.caracteristica-card {
+    background-color: var(--cor-branca);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+    transition: all 0.3s ease;
+}
+
+.caracteristica-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--cor-sombra);
+}
+
+.caracteristica-card h3 {
+    color: var(--cor-preta);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Curiosidades */
+.curiosidade-item {
+    background-color: var(--cor-branca);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px var(--cor-sombra);
+    transition: all 0.3s ease;
+}
+
+.curiosidade-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px var(--cor-sombra);
+}
+
+.curiosidade-item h3 {
+    color: var(--cor-preta);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Container do vídeo principal */
+.video-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.video-container iframe {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--cor-sombra);
+}
+
+/* Botão de voltar ao topo */
+.voltar-topo {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.voltar-topo a {
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--cor-sombra);
+}
+
+.voltar-topo a:hover {
+    background-color: var(--cor-cinza);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--cor-sombra);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    text-align: center;
+    padding: 30px 0;
+    box-shadow: 0 -2px 10px var(--cor-sombra);
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+/* Responsividade até 768px */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;       /* Empilha logo e menu */
+        gap: 20px;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .historia-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .historia-video iframe {
+        height: 250px;
+    }
+
+    .conquistas-grid,
+    .idolos-grid,
+    .caracteristicas-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    section h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .video-container iframe {
+        height: 250px;
+    }
+}
+
+/* Responsividade até 480px */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
